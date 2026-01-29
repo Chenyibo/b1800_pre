@@ -30,6 +30,20 @@ typedef struct ExprNode {
     };
 } ExprNode;
 
+// Factory functions for creating expression nodes
+ExprNode* create_const(double value);
+ExprNode* create_var(int var_index);
+ExprNode* create_add(ExprNode *left, ExprNode *right);
+ExprNode* create_sub(ExprNode *left, ExprNode *right);
+ExprNode* create_mul(ExprNode *left, ExprNode *right);
+ExprNode* create_div(ExprNode *left, ExprNode *right);
+ExprNode* create_neg(ExprNode *child);
+ExprNode* create_pow(ExprNode *left, ExprNode *right);
+ExprNode* create_sin(ExprNode *child);
+ExprNode* create_cos(ExprNode *child);
+ExprNode* create_exp(ExprNode *child);
+ExprNode* create_log(ExprNode *child);
+
 // Evaluation
 double eval_expr(const ExprNode *node, const double *vars);
 
